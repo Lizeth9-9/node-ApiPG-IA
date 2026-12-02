@@ -1,0 +1,585 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API de Servicios y Productos",
+    "version": "1.0.0",
+    "description": "API REST con Express y PostgreSQL para gestionar servicios y productos. Documentacion interactiva generada con JSDoc + Swagger."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3001",
+      "description": "Servidor local"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Servicios",
+      "description": "CRUD de la tabla servicios"
+    },
+    {
+      "name": "Productos",
+      "description": "CRUD de la tabla productos"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Servicio": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "nombre": {
+            "type": "string",
+            "example": "full stack"
+          },
+          "descripcion": {
+            "type": "string",
+            "nullable": true,
+            "example": "html y css y js"
+          }
+        }
+      },
+      "ServicioInput": {
+        "type": "object",
+        "required": [
+          "nombre"
+        ],
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "example": "full stack"
+          },
+          "descripcion": {
+            "type": "string",
+            "nullable": true,
+            "example": "html y css y js"
+          }
+        }
+      },
+      "Producto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "nombre": {
+            "type": "string",
+            "example": "pan"
+          },
+          "descripcion": {
+            "type": "string",
+            "nullable": true,
+            "example": "leche, mantequilla y azucar"
+          }
+        }
+      },
+      "ProductoInput": {
+        "type": "object",
+        "required": [
+          "nombre"
+        ],
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "example": "pan"
+          },
+          "descripcion": {
+            "type": "string",
+            "nullable": true,
+            "example": "leche, mantequilla y azucar",
+            "description": "Si no se envia, se guarda 'Sin descripción' (COALESCE en el INSERT)"
+          }
+        }
+      },
+      "ActualizarDescripcion": {
+        "type": "object",
+        "required": [
+          "descripcion"
+        ],
+        "properties": {
+          "descripcion": {
+            "type": "string",
+            "nullable": true,
+            "example": "descripcion actualizada"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": false
+          },
+          "mensaje": {
+            "type": "string",
+            "example": "Error del servidor"
+          }
+        }
+      }
+    },
+    "responses": {
+      "ErrorServidor": {
+        "description": "Error interno del servidor o de la base de datos",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NoEncontrado": {
+        "description": "No existe un registro con ese id",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PeticionInvalida": {
+        "description": "El body de la peticion no es valido",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/servicios": {
+      "get": {
+        "summary": "Lista todos los servicios",
+        "description": "Lee la tabla \"servicios\" y devuelve todos sus registros.",
+        "tags": [
+          "Servicios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de servicios obtenida correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "mensaje": {
+                      "type": "string",
+                      "example": "aca se reciben todos los servicios correctamente"
+                    },
+                    "allService": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Servicio"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorServidor"
+          }
+        }
+      },
+      "post": {
+        "summary": "Crea un servicio",
+        "description": "El campo \"nombre\" es obligatorio. \"descripcion\" es opcional porque en la base de datos la columna permite NULL.\n",
+        "tags": [
+          "Servicios"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServicioInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Servicio creado correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "mensaje": {
+                      "type": "string",
+                      "example": "servicio creado correctamente"
+                    },
+                    "nuevoServicio": {
+                      "type": "array",
+                      "description": "Filas que devuelve PostgreSQL (el servicio creado)",
+                      "items": {
+                        "$ref": "#/components/schemas/Servicio"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/PeticionInvalida"
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorServidor"
+          }
+        }
+      }
+    },
+    "/api/v1/servicios/{id}": {
+      "put": {
+        "summary": "Actualiza la descripcion de un servicio",
+        "description": "Solo se puede cambiar la descripcion, el nombre no se modifica. El id debe ser numerico (es la clave primaria de la tabla).\n",
+        "tags": [
+          "Servicios"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "Id del servicio",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActualizarDescripcion"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Servicio actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "mensaje": {
+                      "type": "string",
+                      "example": "servicio actualizado"
+                    },
+                    "servicioActualizado": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Servicio"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/PeticionInvalida"
+          },
+          "404": {
+            "$ref": "#/components/responses/NoEncontrado"
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorServidor"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Elimina un servicio",
+        "tags": [
+          "Servicios"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "Id del servicio",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Servicio eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "mensaje": {
+                      "type": "string",
+                      "example": "servicio eliminado"
+                    },
+                    "servicioEliminado": {
+                      "type": "array",
+                      "description": "Filas que devuelve PostgreSQL (el servicio borrado)",
+                      "items": {
+                        "$ref": "#/components/schemas/Servicio"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NoEncontrado"
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorServidor"
+          }
+        }
+      }
+    },
+    "/api/v1/productos": {
+      "get": {
+        "summary": "Lista todos los productos",
+        "description": "Lee la tabla \"productos\" y devuelve todos sus registros.",
+        "tags": [
+          "Productos"
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de productos obtenida correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "mensaje": {
+                      "type": "string",
+                      "example": "aca se reciben todos los productos correctamente"
+                    },
+                    "allproduct": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Producto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorServidor"
+          }
+        }
+      },
+      "post": {
+        "summary": "Crea un producto",
+        "description": "El campo \"nombre\" es obligatorio. Si no se envia \"descripcion\", se guarda el valor por defecto de la tabla: \"Sin descripción\".\n",
+        "tags": [
+          "Productos"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductoInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Producto creado correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "mensaje": {
+                      "type": "string",
+                      "example": "producto creado correctamente"
+                    },
+                    "nuevoProducto": {
+                      "type": "array",
+                      "description": "Filas que devuelve PostgreSQL (el producto creado)",
+                      "items": {
+                        "$ref": "#/components/schemas/Producto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/PeticionInvalida"
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorServidor"
+          }
+        }
+      }
+    },
+    "/api/v1/productos/{id}": {
+      "put": {
+        "summary": "Actualiza la descripcion de un producto",
+        "description": "Solo se puede cambiar la descripcion, el nombre no se modifica. El id debe ser numerico (es la clave primaria de la tabla).\n",
+        "tags": [
+          "Productos"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "Id del producto",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActualizarDescripcion"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Producto actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "mensaje": {
+                      "type": "string",
+                      "example": "producto actualizado"
+                    },
+                    "productoActualizado": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Producto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/PeticionInvalida"
+          },
+          "404": {
+            "$ref": "#/components/responses/NoEncontrado"
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorServidor"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Elimina un producto",
+        "tags": [
+          "Productos"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "Id del producto",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Producto eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "mensaje": {
+                      "type": "string",
+                      "example": "producto eliminado"
+                    },
+                    "productoEliminado": {
+                      "type": "array",
+                      "description": "Filas que devuelve PostgreSQL (el producto borrado)",
+                      "items": {
+                        "$ref": "#/components/schemas/Producto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NoEncontrado"
+          },
+          "500": {
+            "$ref": "#/components/responses/ErrorServidor"
+          }
+        }
+      }
+    }
+  }
+}
