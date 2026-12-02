@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: node-api-sql-ia
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Cadena de conexion de Supabase (Settings > Database > Connection string).
+      # Usa la "Session pooler" (IPv4) para Render. Se define en el panel, no en el repo.
+      - key: DATABASE_URL
+        sync: false
+      # URL(s) del frontend autorizadas por CORS, separadas por coma.
+      - key: CORS_ORIGIN
+        sync: false
