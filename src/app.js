@@ -6,7 +6,7 @@ import helmet from "helmet";
 import cors from "cors";
 import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./docs/swagger.js";
-import "./config/db-connect.js";
+import { pool } from "./config/db-connect.js";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -40,6 +40,20 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Devuelve el JSON de la especificacion (util para importar en Postman)
 app.get("/api-docs.json", (req, resp) => resp.json(swaggerSpec));
+
+// HEALTH CHECK
+// Render lo usa para comprobar que el servicio (y la base) responden.
+app.get("/health", async (req, resp) => {
+    try {
+        await pool.query("SELECT 1");
+        resp.json({ ok: true, mensaje: "API y base de datos funcionando" });
+    } catch (error) {
+        resp.status(503).json({
+            ok: false,
+            mensaje: "Base de datos no disponible",
+        });
+    }
+});
 
 //SERVICIOS
 

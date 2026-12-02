@@ -23,8 +23,12 @@ const options = {
         },
         servers: [
             {
-                url: `http://localhost:${process.env.PORT || 3001}`,
-                description: "Servidor local",
+                // "/" es relativo al propio servidor: funciona igual en local
+                // y en Render. Se puede sobreescribir con PUBLIC_URL.
+                url: process.env.PUBLIC_URL || "/",
+                description: process.env.PUBLIC_URL
+                    ? "Servidor desplegado"
+                    : "Mismo origen (relativo)",
             },
         ],
         tags: [
