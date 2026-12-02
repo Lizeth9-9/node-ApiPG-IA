@@ -38,51 +38,22 @@ cp .env.example .env          # Linux / macOS
 Copy-Item .env.example .env   # Windows (PowerShell)
 ```
 
-Contenido de ejemplo, igual que `.env.example` (sin datos reales):
+Contenido mínimo:
 
 ```env
-# Puerto del servidor
 PORT=3001
-
-# CORS: origenes autorizados, separados por coma y sin espacios
 CORS_ORIGIN=http://localhost:5173,http://localhost:3000
 
-# URL publica para Swagger (opcional). Si se omite, usa rutas relativas.
-# PUBLIC_URL=https://tu-api.onrender.com
-
-# Conexion a PostgreSQL (local)
 DB_HOST=127.0.0.1
 DB_PORT=5432
 DB_NAME="nombre_de_tu_base"
 DB_USER=tu_usuario
 DB_PASSWORD=tu_password_aqui
-
-# En la nube (Render) usa la cadena de conexion en lugar de las DB_*.
-# Si DATABASE_URL esta definida, tiene prioridad sobre DB_HOST/DB_USER/etc.
-# DATABASE_URL=postgresql://usuario:password@host:5432/base
-# DB_SSL=require   (pon "disable" para desactivar SSL)
-
-# Cuando el frontend este desplegado, anade su URL real a CORS_ORIGIN:
-# CORS_ORIGIN=http://localhost:5173,http://localhost:3000,https://tu-front.vercel.app
 ```
 
-Variables disponibles:
-
-| Variable | Para qué sirve | Ejemplo |
-|---|---|---|
-| `PORT` | Puerto del servidor | `3001` |
-| `CORS_ORIGIN` | Orígenes permitidos, separados por coma y sin espacios | `http://localhost:5173,http://localhost:3000` |
-| `PUBLIC_URL` | URL pública para la documentación Swagger (opcional) | `https://mi-api.onrender.com` |
-| `DB_HOST` | Host de PostgreSQL local | `127.0.0.1` |
-| `DB_PORT` | Puerto de PostgreSQL local | `5432` |
-| `DB_NAME` | Nombre de la base de datos | `nombre_de_tu_base` |
-| `DB_USER` | Usuario de PostgreSQL | `tu_usuario` |
-| `DB_PASSWORD` | Contraseña de PostgreSQL | `tu_password` |
-| `DATABASE_URL` | Cadena de conexión completa (nube). Tiene prioridad sobre las `DB_*` | `postgresql://usuario:password@host:5432/base` |
-| `DB_SSL` | Fuerza o desactiva SSL al usar `DATABASE_URL` | `require` / `disable` |
-
-Los valores reales van **solo** en tu `.env` local o en el panel de Render.
-Nunca se suben al repositorio.
+En local se usan las variables `DB_*`; en la nube (Render) se usa `DATABASE_URL`
+y opcionalmente `DB_SSL`. Los valores reales van **solo** en tu `.env` local o
+en el panel de Render: nunca se suben al repositorio.
 
 ### Seguridad
 
