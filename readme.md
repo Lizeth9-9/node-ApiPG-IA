@@ -30,14 +30,38 @@ npm install
 
 ## Configuración (`.env`)
 
-```env
-PORT=3001
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_NAME="node-primera api conectar SQL"
-DB_PASSWORD=123456
-CORS_ORIGIN=http://localhost:5173,http://localhost:3000
+El proyecto **no incluye** el archivo `.env`: usa la plantilla `.env.example`.
+Cópiala y completa los valores en tu máquina:
+
+```bash
+cp .env.example .env          # Linux / macOS
+Copy-Item .env.example .env   # Windows (PowerShell)
 ```
+
+Variables disponibles:
+
+| Variable | Para qué sirve | Ejemplo |
+|---|---|---|
+| `PORT` | Puerto del servidor | `3001` |
+| `CORS_ORIGIN` | Orígenes permitidos, separados por coma y sin espacios | `http://localhost:5173,http://localhost:3000` |
+| `PUBLIC_URL` | URL pública para la documentación Swagger (opcional) | `https://mi-api.onrender.com` |
+| `DB_HOST` | Host de PostgreSQL local | `127.0.0.1` |
+| `DB_PORT` | Puerto de PostgreSQL local | `5432` |
+| `DB_NAME` | Nombre de la base de datos | `nombre_de_tu_base` |
+| `DB_USER` | Usuario de PostgreSQL | `tu_usuario` |
+| `DB_PASSWORD` | Contraseña de PostgreSQL | `tu_password` |
+| `DATABASE_URL` | Cadena de conexión completa (nube). Tiene prioridad sobre las `DB_*` | `postgresql://usuario:password@host:5432/base` |
+| `DB_SSL` | Fuerza o desactiva SSL al usar `DATABASE_URL` | `require` / `disable` |
+
+Los valores reales van **solo** en tu `.env` local o en el panel de Render.
+Nunca se suben al repositorio.
+
+### Seguridad
+
+- `.env` está en `.gitignore`; no lo fuerces con `git add -f`.
+- Si alguna vez compartiste tu `.env` (chat, captura, zip), **rota** la contraseña
+  de la base de datos y actualiza el valor.
+- En el repositorio solo debe existir `.env.example`, con placeholders.
 
 ## CORS
 
