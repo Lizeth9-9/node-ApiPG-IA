@@ -38,6 +38,34 @@ cp .env.example .env          # Linux / macOS
 Copy-Item .env.example .env   # Windows (PowerShell)
 ```
 
+Contenido de ejemplo, igual que `.env.example` (sin datos reales):
+
+```env
+# Puerto del servidor
+PORT=3001
+
+# CORS: origenes autorizados, separados por coma y sin espacios
+CORS_ORIGIN=http://localhost:5173,http://localhost:3000
+
+# URL publica para Swagger (opcional). Si se omite, usa rutas relativas.
+# PUBLIC_URL=https://tu-api.onrender.com
+
+# Conexion a PostgreSQL (local)
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_NAME="nombre_de_tu_base"
+DB_USER=tu_usuario
+DB_PASSWORD=tu_password_aqui
+
+# En la nube (Render) usa la cadena de conexion en lugar de las DB_*.
+# Si DATABASE_URL esta definida, tiene prioridad sobre DB_HOST/DB_USER/etc.
+# DATABASE_URL=postgresql://usuario:password@host:5432/base
+# DB_SSL=require   (pon "disable" para desactivar SSL)
+
+# Cuando el frontend este desplegado, anade su URL real a CORS_ORIGIN:
+# CORS_ORIGIN=http://localhost:5173,http://localhost:3000,https://tu-front.vercel.app
+```
+
 Variables disponibles:
 
 | Variable | Para qué sirve | Ejemplo |
