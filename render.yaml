@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: node-api-sql-ia
+    name: node-apipg-ia
     runtime: node
     plan: free
     branch: main
