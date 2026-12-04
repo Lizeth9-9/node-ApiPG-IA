@@ -9,6 +9,7 @@ import { serviciosModel } from "../models/ServicioModel.js";
  */
 export const todosLosServicios = async (req, resp) => {
     try {
+
         const allService = await serviciosModel.findAll();
 
         resp.status(200).json({
@@ -20,6 +21,7 @@ export const todosLosServicios = async (req, resp) => {
         resp.status(500).json({
             ok: false,
             mensaje: "Error del servidor.",
+            
         });
     }
 };
@@ -37,6 +39,7 @@ export const todosLosServicios = async (req, resp) => {
  */
 export const crearServicio = async (req, resp) => {
     try {
+        
         const { nombre, descripcion } = req.body;
 
         // Validacion basica antes de tocar la base de datos

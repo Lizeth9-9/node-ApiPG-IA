@@ -36,3 +36,8 @@ export const productosQueries = {
     /** Elimina por id ($1 = id). */
     deleteAProductsById: `DELETE FROM productos WHERE id = $1  RETURNING *`,
 };
+
+export const usuariosQueries = {
+    createUsers: `INSERT INTO users (name, email, password) VALUES ( $1 , $2, $3) RETURNING id, name, email`,
+    loginUsers: `SELECT * FROM users WHERE email = $1`,
+};

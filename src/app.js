@@ -1,12 +1,14 @@
 import express from "express";
 import "dotenv/config";
-import rutasServicios from "./routers/serviciosRouters.js";
-import rutasProductos from "./routers/productosRouters.js";
 import helmet from "helmet";
 import cors from "cors";
 import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./docs/swagger.js";
 import { pool } from "./config/db-connect.js";
+import rutasServicios from "./routers/serviciosRouters.js";
+import rutasProductos from "./routers/productosRouters.js";
+import rutasAutenticacion from "./routers/UsersRouters.js";
+
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -63,6 +65,10 @@ app.use(express.json());
 app.use(helmet());
 app.use("/api/v1/servicios", rutasServicios); // ACA QUEDA LLAMADA app COMO EN SERVICIOS//
 app.use("/api/v1/productos", rutasProductos); // ACA QUEDA LLAMADA app COMO EN PRODUCTOS//
+app.use("/api/v1/auth", rutasAutenticacion); // ACA QUEDA LLAMADA app de autenticacion//
+
+
+
 
 app.listen(PORT, () => {
     console.log(`servidor a la escucha del puerto ${PORT}`);
