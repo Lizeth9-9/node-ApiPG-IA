@@ -12,7 +12,7 @@ import { validarRol } from "../middelwares/validarRol.js";
 
 const rutasProductos = express.Router();
 rutasProductos.get("/", todosLosProductos);
-rutasProductos.use(validacionjwt)
+rutasProductos.use(validacionjwt) //Se ejecuta primero en TODAS las de abajo
 /**
  * Devuelve la lista completa de productos.
  * @openapi

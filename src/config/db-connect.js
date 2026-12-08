@@ -62,3 +62,4 @@ function opcionesConexion() {
  * @type {import("pg").Pool}
  */
 export const pool = new Pool(opcionesConexion());
+

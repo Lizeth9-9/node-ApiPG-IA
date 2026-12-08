@@ -9,6 +9,7 @@ import cookieParser from "cookie-parser";
 import rutasServicios from "./routers/serviciosRouters.js";
 import rutasProductos from "./routers/productosRouters.js";
 import rutasAutenticacion from "./routers/UsersRouters.js";
+import routerUpload from "./routers/uploadRouters.js";
 
 
 
@@ -69,7 +70,7 @@ app.use(helmet());
 app.use("/api/v1/servicios", rutasServicios); // ACA QUEDA LLAMADA app COMO EN SERVICIOS//
 app.use("/api/v1/productos", rutasProductos); // ACA QUEDA LLAMADA app COMO EN PRODUCTOS//
 app.use("/api/v1/auth", rutasAutenticacion); // ACA QUEDA LLAMADA app de autenticacion//
-
+app.use("/api/v1/uploads", routerUpload);// ACA QUEDA LLAMADA app de multer subida de archivos desde formularios//
 
 
 
