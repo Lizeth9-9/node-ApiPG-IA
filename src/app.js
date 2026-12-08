@@ -5,9 +5,11 @@ import cors from "cors";
 import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./docs/swagger.js";
 import { pool } from "./config/db-connect.js";
+import cookieParser from "cookie-parser";
 import rutasServicios from "./routers/serviciosRouters.js";
 import rutasProductos from "./routers/productosRouters.js";
 import rutasAutenticacion from "./routers/UsersRouters.js";
+
 
 
 const app = express();
@@ -60,6 +62,7 @@ app.get("/health", async (req, resp) => {
 //SERVICIOS
 
 // get get all services api/v1/servicios   en app
+app.use(cookieParser());
 app.use(express.urlencoded());
 app.use(express.json());
 app.use(helmet());

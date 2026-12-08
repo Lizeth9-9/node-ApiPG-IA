@@ -1,7 +1,10 @@
 import express from "express";
 import { check, param } from "express-validator";
-import { crearUsuario, loginUsuario } from "../controllers/UsersControllers.js";
-import { validateInputs } from "../middelwares/middlewares.js";
+import { crearUsuario, loginUsuario, obtenerPerfil, validarToken } from "../controllers/UsersControllers.js";
+import { validateInputs } from "../middelwares/validacionInputs.js";
+import { validacionjwt } from "../middelwares/validacionjwt.js";
+import { validarRol } from "../middelwares/validarRol.js";
+
 
 const rutasAutenticacion = express.Router();
 
@@ -38,7 +41,11 @@ rutasAutenticacion.post(
 );
 
 //renovavion de token
+rutasAutenticacion.get("/renew", validacionjwt, validarToken);
 
-// profile
+// // Profile privada con validacionjwt)
+rutasAutenticacion.get("/profile", [validacionjwt, validarRol("admin", "user")],
+     obtenerPerfil,);
+// // profile
 
 export default rutasAutenticacion;

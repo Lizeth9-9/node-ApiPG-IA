@@ -1,3 +1,4 @@
+import { generarjwt } from "../helpers/crearjwt.js";
 import { compararPassword, passwordEncrip } from "../helpers/Encrypt.js";
 import { usuariosModel } from "../models/usersModel.js";
 
@@ -43,7 +44,7 @@ export const loginUsuario = async (req, resp) => {
             });
         }
 
-        const validarPassword = compararPassword(
+        const validarPassword = await compararPassword(
             password,
             usuarioEncontrado.password,
         );
@@ -54,17 +55,75 @@ export const loginUsuario = async (req, resp) => {
                 msg: "Credenciales incorrectas",
             });
         }
+        const user = {
+            name: usuarioEncontrado.name,
+            email: usuarioEncontrado.email,
+            uid: usuarioEncontrado._id,
+            role: usuarioEncontrado.role,
+        };
 
-        resp.status(201).json({
+        const token = generarjwt(user.uid, user.role, user.role);
+
+        resp.cookie("token", token, {
+            httpOnly: true, // Evita JS del navegadorlea-protección XSS
+            secure: process.env.NODE_ENV === "production", // Solo HTTPS en producción
+            sameSite: "strict", // controla cuándo se envían en peticiones entre distintos sitios y filtraciones de datos.
+            maxAge: 60 * 60 * 1000, // 1 hora en milisegundos = expired
+        });
+
+        return resp.status(200).json({
             ok: true,
-            mensaje: "Login correcto",
-            usuarioEncontrado,
+            msg: "login correcto",
+            user,
+            token: token,
         });
     } catch (error) {
         console.log(error);
         resp.status(500).json({
             ok: false,
             mensaje: "Error del servidor.",
+        });
+    }
+};
+
+export const validarToken = async (req, resp) => {
+    try {
+        const { uid, name, role } = req.user;
+        const token = generarjwt(uid, name, role);
+
+        resp.status(200).json({
+            ok: true,
+            msg: "renew del token",
+            user: {
+                uid,
+                name,
+                role,
+            },
+            token,
+        });
+    } catch (error) {
+        console.log(error);
+        return resp.status(500).json({
+            ok: false,
+            msg: "Error al renovar el token",
+        });
+    }
+};
+
+export const obtenerPerfil = async (req, resp) => {
+    try {
+        const { uid, name, role } = req.user;
+
+        return resp.status(200).json({
+            ok: true,
+            msg: "Perfil de usuario",
+            user: { uid, name, role },
+        });
+    } catch (error) {
+        console.log(error);
+        return resp.status(500).json({
+            ok: false,
+            msg: "Error al obtener el perfil",
         });
     }
 };

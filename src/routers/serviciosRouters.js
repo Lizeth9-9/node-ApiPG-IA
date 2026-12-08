@@ -6,8 +6,7 @@ import {
     actualizarServicioId,
     borrarServicioId,
 } from "../controllers/serviciosControllers.js";
-import { validateInputs } from "../middelwares/middlewares.js";
-
+import { validateInputs } from "../middelwares/validacionInputs.js";
 
 const rutasServicios = express.Router();
 
@@ -86,7 +85,11 @@ rutasServicios.post(
     "/",
     [
         check("nombre", "nombre del servicio").trim().not().isEmpty().escape(),
-        check("descripcion", "descripcion del servicio").trim().not().isEmpty().escape(),
+        check("descripcion", "descripcion del servicio")
+            .trim()
+            .not()
+            .isEmpty()
+            .escape(),
         validateInputs,
     ],
     crearServicio,
@@ -189,8 +192,7 @@ rutasServicios.put(
  */
 rutasServicios.delete(
     "/:id",
-    [param("id", "el id debe ser numero entero").isInt(),
-    validateInputs],
+    [param("id", "el id debe ser numero entero").isInt(), validateInputs],
     borrarServicioId,
 );
 

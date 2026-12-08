@@ -6,10 +6,13 @@ import {
     crearProducto,
     todosLosProductos,
 } from "../controllers/productosControllers.js";
-import { validateInputs } from "../middelwares/middlewares.js";
+import { validateInputs } from "../middelwares/validacionInputs.js";
+import { validacionjwt } from "../middelwares/validacionjwt.js";
+import { validarRol } from "../middelwares/validarRol.js";
 
 const rutasProductos = express.Router();
-
+rutasProductos.get("/", todosLosProductos);
+rutasProductos.use(validacionjwt)
 /**
  * Devuelve la lista completa de productos.
  * @openapi
@@ -39,7 +42,7 @@ const rutasProductos = express.Router();
  *       500:
  *         $ref: '#/components/responses/ErrorServidor'
  */
-rutasProductos.get("/", todosLosProductos);
+
 
 /**
  * Crea un producto nuevo.
@@ -84,7 +87,7 @@ rutasProductos.get("/", todosLosProductos);
  */
 rutasProductos.post(
     "/",
-    [
+    [validarRol("admin"),
         check("nombre", "El nombre del producto es obligatorio")
             .trim()
             .notEmpty(),
@@ -146,7 +149,7 @@ rutasProductos.post(
  */
 rutasProductos.put(
     "/:id",
-    [
+    [validarRol("admin"),
         param("id", "El id debe ser un numero entero").isInt({ min: 1 }),
         check("descripcion", "El campo descripcion es obligatorio")
             .trim()
@@ -197,7 +200,7 @@ rutasProductos.put(
  */
 rutasProductos.delete(
     "/:id",
-    [
+    [validarRol("admin"),
         param("id", "El id debe ser un numero entero").isInt({ min: 1 }),
         validateInputs,
     ],

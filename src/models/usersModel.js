@@ -23,4 +23,7 @@ export const usuariosModel = {
             throw error;
         }
     },
+
+
+    
 };
