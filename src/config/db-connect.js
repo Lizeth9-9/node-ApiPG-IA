@@ -10,26 +10,6 @@ import { Pool } from "pg";
  *
  * @returns {import("pg").PoolConfig}
  */
-// function opcionesConexion() {
-//     if (process.env.DATABASE_URL) {
-//         return {
-//             connectionString: process.env.DATABASE_URL,
-//             ssl:
-//                 process.env.DB_SSL === "disable"
-//                     ? false
-//                     : { rejectUnauthorized: false },
-//         };
-//     }
-
-//     return {
-//         user: process.env.DB_USER || "postgres",
-//         host: process.env.DB_HOST || "127.0.0.1",
-//         database: process.env.DB_NAME,
-//         password: process.env.DB_PASSWORD,
-//         port: Number(process.env.DB_PORT) || 5432,xº
-//     };
-// }
-
 
 function opcionesConexion() {
     if (process.env.DATABASE_URL) {
@@ -50,8 +30,6 @@ function opcionesConexion() {
         port: Number(process.env.DB_PORT) || 5432,
     };
 }
-
-
 
 /**
  * Pool de conexiones a PostgreSQL.

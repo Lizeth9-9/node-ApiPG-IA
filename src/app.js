@@ -11,8 +11,6 @@ import rutasProductos from "./routers/productosRouters.js";
 import rutasAutenticacion from "./routers/UsersRouters.js";
 import routerUpload from "./routers/uploadRouters.js";
 
-
-
 const app = express();
 const PORT = process.env.PORT || 3001;
 
